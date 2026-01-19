@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Aplikasi Sitasi: Zotero & Mendeley</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --zotero: #4C6EF5;
+      --zotero-light: #EDF2FF;
+      --mendeley: #9C27B0;
+      --mendeley-light: #F3E5F5;
+      --dark: #1E293B;
+      --light: #F8FAFC;
+      --gray: #64748B;
+      --card-bg: #FFFFFF;
+      --shadow: rgba(0, 0, 0, 0.08);
+      --shadow-hover: rgba(0, 0, 0, 0.12);
+      --border: #E2E8F0;
+      --success: #10B981;
+      --warning: #F59E0B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background-color: #F1F5F9;
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(76, 110, 245, 0.05) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(156, 39, 176, 0.05) 0%, transparent 20%);
+      color: var(--dark);
+      line-height: 1.6;
+      padding: 20px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      position: relative;
+      display: inline-block;
+    }
+
+    h1:after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--zotero), var(--mendeley));
+      border-radius: 2px;
+    }
+
+    .subtitle {
+      font-size: 1.1rem;
+      color: var(--gray);
+      max-width: 700px;
+      margin: 30px auto 0;
+    }
+
+    .app-badges {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .app-badge {
+      padding: 10px 25px;
+      border-radius: 50px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .zotero-badge {
+      background: var(--zotero-light);
+      color: var(--zotero);
+      border: 2px solid var(--zotero);
+    }
+
+    .mendeley-badge {
+      background: var(--mendeley-light);
+      color: var(--mendeley);
+      border: 2px solid var(--mendeley);
+    }
+
+    .card-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      margin-bottom: 40px;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 8px 25px var(--shadow);
+      transition: all 0.3s ease;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 35px var(--shadow-hover);
+    }
+
+    .card.zotero-card {
+      border-top: 5px solid var(--zotero);
+    }
+
+    .card.mendeley-card {
+      border-top: 5px solid var(--mendeley);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.8rem;
+      color: var(--dark);
+      margin-bottom: 10px;
+      font-weight: 700;
+      flex-grow: 1;
+    }
+
+    .card h2.zotero-title {
+      color: var(--zotero);
+    }
+
+    .card h2.mendeley-title {
+      color: var(--mendeley);
+    }
+
+    .app-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      color: white;
+    }
+
+    .zotero-icon {
+      background: linear-gradient(135deg, var(--zotero), #3B5BDB);
+      box-shadow: 0 5px 15px rgba(76, 110, 245, 0.3);
+    }
+
+    .mendeley-icon {
+      background: linear-gradient(135deg, var(--mendeley), #7B1FA2);
+      box-shadow: 0 5px 15px rgba(156, 39, 176, 0.3);
+    }
+
+    .card > p {
+      color: var(--dark);
+      font-size: 1rem;
+      line-height: 1.7;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px dashed var(--border);
+    }
+
+    h3 {
+      color: var(--dark);
+      margin: 20px 0 15px;
+      font-weight: 600;
+      font-size: 1.2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h3 i {
+      font-size: 1rem;
+    }
+
+    ul {
+      margin-left: 10px;
+      margin-bottom: 25px;
+    }
+
+    ul li {
+      margin-bottom: 12px;
+      padding-left: 25px;
+      position: relative;
+      color: var(--dark);
+    }
+
+    ul li:before {
+      content: '✓';
+      position: absolute;
+      left: 0;
+      color: var(--success);
+      font-weight: bold;
+    }
+
+    .note {
+      padding: 18px;
+      border-radius: 12px;
+      margin-top: 20px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      position: relative;
+      padding-left: 60px;
+    }
+
+    .note:before {
+      position: absolute;
+      left: 20px;
+      top: 18px;
+      font-size: 1.2rem;
+    }
+
+    .note.kelebihan {
+      background-color: #F0F9FF;
+      border-left: 4px solid var(--success);
+      color: #0F766E;
+    }
+
+    .note.kelebihan:before {
+      content: '⬆️';
+    }
+
+    .note.kekurangan {
+      background-color: #FEF3C7;
+      border-left: 4px solid var(--warning);
+      color: #92400E;
+    }
+
+    .note.kekurangan:before {
+      content: '⚠️';
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 15px;
+      overflow: hidden;
+      margin: 15px 0;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .btn-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 25px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-decoration: none;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      text-align: center;
+      flex: 1;
+      min-width: 150px;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 7px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .btn-zotero {
+      background: linear-gradient(135deg, var(--zotero), #3B5BDB);
+    }
+
+    .btn-mendeley {
+      background: linear-gradient(135deg, var(--mendeley), #7B1FA2);
+    }
+
+    .btn-outline {
+      background: white;
+      border: 2px solid var(--border);
+      color: var(--dark);
+    }
+
+    /* Comparison Table */
+    .comparison-card {
+      margin-top: 40px;
+      grid-column: 1 / -1;
+    }
+
+    .comparison-card .card-header {
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .comparison-card h2 {
+      text-align: center;
+      color: var(--dark);
+      position: relative;
+      padding-bottom: 15px;
+    }
+
+    .comparison-card h2:after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--zotero), var(--mendeley));
+      border-radius: 2px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin-top: 25px;
+      font-size: 0.95rem;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px var(--shadow);
+    }
+
+    thead {
+      background: linear-gradient(90deg, var(--zotero), var(--mendeley));
+    }
+
+    th {
+      padding: 18px 15px;
+      text-align: center;
+      color: white;
+      font-weight: 600;
+      border: none;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: #F8FAFC;
+    }
+
+    tbody tr:nth-child(odd) {
+      background-color: white;
+    }
+
+    td {
+      padding: 16px 15px;
+      text-align: center;
+      border: none;
+      border-bottom: 1px solid var(--border);
+    }
+
+    td:first-child {
+      font-weight: 500;
+      text-align: left;
+      color: var(--dark);
+    }
+
+    .feature-badge {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+
+    .zotero-feature {
+      background-color: var(--zotero-light);
+      color: var(--zotero);
+    }
+
+    .mendeley-feature {
+      background-color: var(--mendeley-light);
+      color: var(--mendeley);
+    }
+
+    .recommendation-note {
+      background: linear-gradient(135deg, #F0F9FF, #FEF3C7);
+      border-left: 5px solid var(--warning);
+      padding: 22px;
+      border-radius: 15px;
+      margin-top: 30px;
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    .recommendation-note strong {
+      color: var(--dark);
+      display: block;
+      margin-bottom: 10px;
+      font-size: 1.1rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 0;
+      margin-top: 50px;
+      color: var(--gray);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+      .card-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .comparison-card {
+        grid-column: 1;
+      }
+      
+      table {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      h1 {
+        font-size: 2rem;
+      }
+      
+      .subtitle {
+        font-size: 1rem;
+      }
+      
+      .card {
+        padding: 25px;
+      }
+      
+      .card h2 {
+        font-size: 1.6rem;
+      }
+      
+      .btn-container {
+        flex-direction: column;
+      }
+      
+      .btn {
+        width: 100%;
+      }
+      
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+      
+      .app-badges {
+        flex-direction: column;
+        align-items: center;
+      }
+      
+      .app-badge {
+        width: 100%;
+        max-width: 250px;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+      }
+      
+      h1 {
+        font-size: 1.8rem;
+      }
+      
+      .card {
+        padding: 20px;
+      }
+      
+      .card h2 {
+        font-size: 1.4rem;
+      }
+      
+      .app-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+      }
+      
+      .video-container {
+        height: 180px;
+      }
+    }
+
+    /* Animation for cards */
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .card {
+      animation: fadeInUp 0.5s ease forwards;
+      opacity: 0;
+    }
+
+    .card:nth-child(1) { animation-delay: 0.1s; }
+    .card:nth-child(2) { animation-delay: 0.2s; }
+    .comparison-card { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Panduan Lengkap Aplikasi Sitasi</h1>
+      <p class="subtitle">Perbandingan mendalam dan panduan langkah demi langkah untuk Zotero & Mendeley - alat manajemen referensi terbaik untuk peneliti</p>
+      
+      <div class="app-badges">
+        <div class="app-badge zotero-badge">
+          <i class="fas fa-book-open"></i>
+          <span>Zotero - Open Source & Gratis</span>
+        </div>
+        <div class="app-badge mendeley-badge">
+          <i class="fas fa-users"></i>
+          <span>Mendeley - PDF Reader & Kolaborasi</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="card-container">
+      <!-- ZOTERO -->
+      <div class="card zotero-card">
+        <div class="card-header">
+          <h2 class="zotero-title">1. Zotero</h2>
+          <div class="app-icon zotero-icon">
+            <i class="fas fa-book"></i>
+          </div>
+        </div>
+        
+        <p><strong>Zotero</strong> adalah aplikasi manajemen referensi gratis dan open-source yang membantu mengumpulkan, mengatur, mengutip, serta berbagi sumber referensi dari jurnal, buku, website, atau media lainnya.</p>
+
+        <h3><i class="fas fa-list-ol"></i> Langkah-langkah Penggunaan Zotero</h3>
+        <ul>
+          <li><strong>Instalasi:</strong> Unduh di <a href="https://www.zotero.org/download/" target="_blank">zotero.org/download</a> dan pasang <em>Zotero Connector</em> di browser.</li>
+          <li><strong>Simpan Referensi Otomatis:</strong> Klik ikon Zotero di browser saat membuka artikel untuk menyimpannya.</li>
+          <li><strong>Susun Folder & Tag:</strong> Gunakan <em>Collections</em> dan <em>Tags</em> untuk pengelompokan tema.</li>
+          <li><strong>Tambah Referensi Manual:</strong> Klik <em>New Item</em> → pilih tipe (Book, Article, Thesis, dll).</li>
+          <li><strong>Gunakan di Word/Google Docs:</strong> Pilih tab <em>Zotero → Add/Edit Citation → pilih gaya sitasi</em>.</li>
+          <li><strong>Sinkronisasi:</strong> Aktifkan akun di <a href="https://www.zotero.org/user/register" target="_blank">zotero.org</a> agar referensi tersimpan di cloud.</li>
+        </ul>
+
+        <div class="note kelebihan">
+          <strong>Kelebihan:</strong> Gratis, open-source, terintegrasi Word & Google Docs, cocok untuk riset multidisiplin.
+        </div>
+        <div class="note kekurangan">
+          <strong>Kekurangan:</strong> Penyimpanan cloud hanya 300 MB, tampilan sederhana.
+        </div>
+
+        <h3><i class="fas fa-video"></i> Video Tutorial Zotero</h3>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/i7llgJLc5LE?si=A1gpGnvGD6XV_PL7" title="Tutorial Zotero YouTube" allowfullscreen></iframe>
+        </div>
+
+        <h3><i class="fas fa-file-pdf"></i> Panduan Versi Dokumen (PDF)</h3>
+        <div class="btn-container">
+          <a href="http://repo.unand.ac.id/22586/1/Panduan%20Instalasi%20Zotero.pdf" class="btn btn-zotero" target="_blank">
+            <i class="fas fa-download"></i> Panduan Zotero (PDF)
+          </a>
+          <a href="https://www.zotero.org" target="_blank" class="btn btn-outline">
+            <i class="fas fa-external-link-alt"></i> Kunjungi Zotero
+          </a>
+        </div>
+      </div>
+
+      <!-- MENDELEY -->
+      <div class="card mendeley-card">
+        <div class="card-header">
+          <h2 class="mendeley-title">2. Mendeley</h2>
+          <div class="app-icon mendeley-icon">
+            <i class="fas fa-users"></i>
+          </div>
+        </div>
+        
+        <p><strong>Mendeley</strong> adalah aplikasi sitasi milik Elsevier yang berfungsi sebagai manajer referensi sekaligus jejaring sosial akademik. Dapat membaca, menyorot PDF, dan mempermudah kolaborasi antarpeneliti.</p>
+
+        <h3><i class="fas fa-list-ol"></i> Langkah-langkah Penggunaan Mendeley</h3>
+        <ul>
+          <li><strong>Instalasi:</strong> Unduh di <a href="https://www.mendeley.com/download-reference-manager" target="_blank">mendeley.com</a> dan tambahkan <em>Mendeley Web Importer</em>.</li>
+          <li><strong>Simpan Referensi:</strong> Klik ikon Mendeley saat membuka artikel untuk menambahkannya ke library.</li>
+          <li><strong>Atur Koleksi:</strong> Buat folder & tag, tambahkan catatan (notes) untuk setiap referensi.</li>
+          <li><strong>Baca & Anotasi PDF:</strong> Buka file → sorot teks atau beri komentar langsung.</li>
+          <li><strong>Gunakan di Word:</strong> Tab <em>References → Mendeley Cite → Insert Citation</em>.</li>
+          <li><strong>Sinkronisasi Cloud:</strong> Semua data tersimpan otomatis di cloud (2 GB gratis).</li>
+          <li><strong>Kolaborasi:</strong> Buat grup penelitian untuk berbagi referensi antaranggota.</li>
+        </ul>
+
+        <div class="note kelebihan">
+          <strong>Kelebihan:</strong> PDF reader lengkap, penyimpanan 2 GB, tampilan modern, fitur kolaboratif.
+        </div>
+        <div class="note kekurangan">
+          <strong>Kekurangan:</strong> Tidak open-source, metadata kadang perlu koreksi manual.
+        </div>
+
+        <h3><i class="fas fa-video"></i> Video Tutorial Mendeley</h3>
+        <div class="video-container">
+          <iframe src="https://www.youtube.com/embed/dQgdiZDw-tU?si=kxafqx7BNafQ35rD" title="Tutorial Mendeley YouTube" allowfullscreen></iframe>
+        </div>
+
+        <h3><i class="fas fa-file-pdf"></i> Panduan Versi Dokumen (PDF)</h3>
+        <div class="btn-container">
+          <a href="https://digilib.isi.ac.id/9566/1/Panduan%20Instalasi%20Mendeley.pdf" class="btn btn-mendeley" target="_blank">
+            <i class="fas fa-download"></i> Panduan Mendeley (PDF)
+          </a>
+          <a href="https://www.mendeley.com" target="_blank" class="btn btn-outline">
+            <i class="fas fa-external-link-alt"></i> Kunjungi Mendeley
+          </a>
+        </div>
+      </div>
+      
+      <!-- Perbandingan -->
+      <div class="card comparison-card">
+        <div class="card-header">
+          <h2>Perbandingan Zotero vs Mendeley</h2>
+        </div>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Fitur</th>
+              <th>Zotero</th>
+              <th>Mendeley</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Harga</td>
+              <td><span class="feature-badge zotero-feature">Gratis (Open Source)</span></td>
+              <td><span class="feature-badge mendeley-feature">Gratis (Proprietary)</span></td>
+            </tr>
+            <tr>
+              <td>Penyimpanan Cloud</td>
+              <td><span class="feature-badge zotero-feature">300 MB</span></td>
+              <td><span class="feature-badge mendeley-feature">2 GB</span></td>
+            </tr>
+            <tr>
+              <td>PDF Reader</td>
+              <td><span class="feature-badge zotero-feature">Ya</span></td>
+              <td><span class="feature-badge mendeley-feature">Ya (lebih lengkap)</span></td>
+            </tr>
+            <tr>
+              <td>Kolaborasi</td>
+              <td><span class="feature-badge zotero-feature">Group Library</span></td>
+              <td><span class="feature-badge mendeley-feature">Private/Public Groups</span></td>
+            </tr>
+            <tr>
+              <td>Integrasi Word & Google Docs</td>
+              <td><span class="feature-badge zotero-feature">Ya</span></td>
+              <td><span class="feature-badge mendeley-feature">Ya</span></td>
+            </tr>
+            <tr>
+              <td>Tampilan Antarmuka</td>
+              <td><span class="feature-badge zotero-feature">Sederhana</span></td>
+              <td><span class="feature-badge mendeley-feature">Modern</span></td>
+            </tr>
+            <tr>
+              <td>Cocok untuk</td>
+              <td><span class="feature-badge zotero-feature">Akademisi & multidisiplin</span></td>
+              <td><span class="feature-badge mendeley-feature">Peneliti kolaboratif</span></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <div class="recommendation-note">
+          <strong>Rekomendasi:</strong> Gunakan <em>Zotero</em> untuk pengumpulan sumber otomatis dan fleksibel, 
+          atau <em>Mendeley</em> untuk pembacaan PDF dan kolaborasi riset.  
+          Banyak peneliti menggunakan keduanya secara bersamaan untuk mendapatkan manfaat dari kedua platform.
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      © 2026 Panduan Aplikasi Sitasi – Disusun untuk bidang Sosial Humaniora<br>
+      <small>Sumber referensi terbaru dan terpercaya untuk penelitian akademik</small>
+    </footer>
+  </div>
+</body>
+</html>
